@@ -91,8 +91,8 @@ const CATS = [
     name: "Coach Meow",
     rarity: "Rare",
     description: "A tuxedo cat and the team's coach. Strict, but secretly proud of everyone.",
-    dayImg: "images/coachmeow_day.png",
-    nightImg: "images/coachmeow_night.png",
+    dayImg: "images/coach_meow_day.png",
+    nightImg: "images/coach_meow_night.png",
     code: "SPK-3826"
   },
   {
