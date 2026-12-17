@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spikitty — Blind Box Volleyball Cats</title>
+  <!-- Friendly, rounded Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle volleyball net background pattern -->
+  <div class="net-bg" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="site-header">
+    <div class="brand" id="logoBtn" role="button" tabindex="0">
+      <span class="brand-ball" aria-hidden="true">
+        <!-- Simple SVG Volleyball Icon -->
+        <svg viewBox="0 0 64 64" width="32" height="32">
+          <circle cx="32" cy="32" r="29" fill="currentColor" opacity="0.18" />
+          <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="4" />
+          <path d="M32 4 C28 22, 16 32, 4 32" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M32 4 C38 22, 48 30, 60 32" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M10 50 C24 44, 34 32, 32 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M54 50 C42 42, 30 34, 10 50" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-name">Spikitty</span>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <button class="nav-btn active" data-page="home">Home</button>
+      <button class="nav-btn" data-page="collection">
+        Collection <span class="nav-badge" id="navCount">0/12</span>
+      </button>
+    </nav>
+
+    <!-- "Lights off" Light Switch Toggle -->
+    <div class="light-switch-wrap">
+      <span class="switch-label" id="switchLabel">Lights off</span>
+      <button
+        type="button"
+        class="light-switch"
+        id="lightsToggle"
+        role="switch"
+        aria-checked="false"
+        aria-label="Toggle lights off mode"
+      >
+        <span class="switch-track">
+          <span class="switch-thumb">
+            <span class="switch-icon" id="switchIcon">☀️</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== HOME / DRAW PAGE ==================== -->
+    <section id="homePage" class="page active">
+      <div class="hero">
+        <span class="hero-pill">12 Collectible Volleyball Cats</span>
+        <h1 class="hero-title">
+          Meet <span class="highlight">Spikitty</span>
+        </h1>
+        <p class="hero-subtitle">
+          Soft, glossy vinyl cats who love volleyball! Each blind box hides a mystery player.
+          Turn the <strong>lights off</strong> to watch their paw pads and volleyballs glow in the dark!
+        </p>
+
+        <!-- Rarity Legend -->
+        <div class="rarity-legend">
+          <div class="legend-chip common">
+            <span class="dot"></span> Common <strong>70%</strong>
+          </div>
+          <div class="legend-chip rare">
+            <span class="dot"></span> Rare <strong>28%</strong>
+          </div>
+          <div class="legend-chip secret">
+            <span class="dot"></span> Secret <strong>2%</strong>
+          </div>
+        </div>
+
+        <!-- Blind Box Stage -->
+        <div class="box-stage">
+          <!-- Closed Blind Box -->
+          <div class="blind-box" id="blindBox" aria-label="Spikitty blind box">
+            <div class="box-lid">
+              <div class="box-ribbon"></div>
+              <div class="box-tab">PULL TO OPEN</div>
+            </div>
+            <div class="box-body">
+              <div class="box-logo">SPIKITTY</div>
+              <div class="box-sub">MYSTERY BOX</div>
+              <div class="box-paw" aria-hidden="true">🐾</div>
+            </div>
+          </div>
+
+          <!-- Revealed Cat Card (hidden until drawn) -->
+          <div class="reveal-card hidden" id="revealCard">
+            <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+            <div class="reveal-badge-row">
+              <span class="rarity-badge" id="revealRarity">Common</span>
+              <span class="new-badge hidden" id="newBadge">NEW!</span>
+            </div>
+
+            <div class="reveal-img-wrap" id="revealImgWrap">
+              <img id="revealImg" src="" alt="" />
+            </div>
+
+            <h2 class="reveal-name" id="revealName">Cat Name</h2>
+            <p class="reveal-desc" id="revealDesc">Cat description goes here.</p>
+          </div>
+        </div>
+
+        <!-- Main Action Buttons -->
+        <div class="hero-actions">
+          <button class="btn-primary" id="openBoxBtn">
+            Open a blind box
+          </button>
+          <button class="btn-secondary" id="goCollectionBtn">
+            View my collection
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COLLECTION PAGE ==================== -->
+    <section id="collectionPage" class="page">
+      <div class="collection-header">
+        <div>
+          <h1 class="page-title">Your Collection</h1>
+          <p class="page-subtitle">
+            Turn the lights off to see your unlocked cats glow!
+          </p>
+        </div>
+
+        <div class="collection-controls">
+          <div class="progress-box">
+            <div class="progress-text" id="collectionCounter">0 / 12 collected</div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+          </div>
+          <button class="btn-reset" id="resetBtn">Reset collection</button>
+        </div>
+      </div>
+
+      <!-- Grid of all 12 cats (filled by script.js) -->
+      <div class="collection-grid" id="collectionGrid"></div>
+    </section>
+  </main>
+
+  <!-- Simple Modal for inspecting an unlocked cat from the grid -->
+  <div class="modal-backdrop hidden" id="catModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-img-wrap" id="modalImgWrap">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <span class="rarity-badge" id="modalRarity">Common</span>
+      <h2 class="modal-name" id="modalName">Name</h2>
+      <p class="modal-desc" id="modalDesc">Description</p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Spikitty • Generative AI Course Project • Original Volleyball Blind Box Concept</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
